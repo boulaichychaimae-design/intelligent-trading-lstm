@@ -23,7 +23,7 @@ def load_data():
     try:
         preds_df = pd.read_csv("data_prepared/test_predictions.csv")
     except:
-    preds_df = pd.DataFrame({"Date": sim_df["Date"], "Actual": sim_df["Price"], "Predicted": sim_df["Price"]})
+        preds_df = pd.DataFrame({"Date": sim_df["Date"], "Actual": sim_df["Price"], "Predicted": sim_df["Price"]})
     with open("blockchain_audit.json", "r", encoding="utf-8") as f:
         chain = json.load(f)
     return sim_df, preds_df, chain
